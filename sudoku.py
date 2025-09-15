@@ -36,7 +36,7 @@ class sudoku:
                 .astype(float)                    # characters → ints
         ).long()   
         self.result_arr = int_tensor.float()
-        # self.hot_result_arr = torch.nn.functional.one_hot(int_tensor, num_classes = 10).reshape(-1,810).float()
+        self.hot_result_arr = torch.nn.functional.one_hot(int_tensor-1, num_classes = 9).reshape(-1,729).float()
     def save_small_dataset(self,n=20000):
         self.df[:n].to_csv('shortened_sudoku.csv')
 
